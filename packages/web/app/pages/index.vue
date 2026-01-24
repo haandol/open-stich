@@ -3,7 +3,6 @@
     <div class="max-w-4xl mx-auto">
       <h1 class="text-3xl font-bold mb-8 text-center">Stich - AI UI Generator</h1>
 
-      <!-- Input Section -->
       <div class="bg-white rounded-lg shadow p-6 mb-8">
         <textarea
           v-model="prompt"
@@ -22,7 +21,6 @@
         <p v-if="error" class="mt-2 text-red-600 text-sm">{{ error }}</p>
       </div>
 
-      <!-- Preview Canvas -->
       <div v-if="html" class="bg-white rounded-lg shadow p-6">
         <div class="flex justify-between items-center mb-4">
           <h2 class="text-xl font-semibold">미리보기</h2>
@@ -53,29 +51,17 @@ const copied = ref(false);
 
 async function generateUI() {
   if (!prompt.value.trim() || loading.value) return;
-  
+
   loading.value = true;
   error.value = "";
   html.value = "";
 
   try {
-    const res = await fetch(`${config.public.apiBase}/api/design-ui`, {
+    const res = await $fetch<{ html: string }>(`${config.public.apiBase}/api/design-ui`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: prompt.value }),
+      body: { prompt: prompt.value },
     });
-
-    if (!res.ok) throw new Error();
-
-    const reader = res.body?.getReader();
-    if (!reader) throw new Error();
-
-    const decoder = new TextDecoder();
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      html.value += decoder.decode(value, { stream: true });
-    }
+    html.value = res.html;
   } catch {
     error.value = "UI 생성에 실패했습니다. 다시 시도해주세요.";
   } finally {
