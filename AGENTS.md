@@ -17,12 +17,9 @@ Stich는 Google Stitch 서비스를 참고한 AI 스토리보드 콘텐츠 생�
   - AI 콘텐츠 생성 요청 및 결과 표시
   - Technology: Nuxt 4, TypeScript, TailwindCSS, Pinia
 
-- **`packages/server`** – AWS Lambda 백엔드 서비스
-  - 텍스트 요약 (Summarize Lambda)
-  - 어조 변경 (Rephrase Lambda)
-  - 이미지 생성 (Image Gen Lambda)
-  - UI 코드 생성 (UI Gen Lambda)
-  - Technology: Node.js, AWS Lambda, API Gateway
+- **`packages/server`** – Python FastAPI 백엔드 서비스 (헥사고날 아키텍처)
+  - UI 코드 생성 (Design UI)
+  - Technology: Python 3.13+, FastAPI, Strands Agents, AWS Bedrock
 
 ### Documentation
 
@@ -40,15 +37,14 @@ Stich는 Google Stitch 서비스를 참고한 AI 스토리보드 콘텐츠 생�
 
 ### Backend (Server)
 
-- **Runtime**: Node.js
-- **Deployment**: AWS Lambda
-- **API**: AWS API Gateway
-- **AI Services**: AWS Bedrock (Claude Opus 4.5, Claude Sonnet 4.5, Stable Diffusion XL)
-- **Storage**: AWS S3 (이미지 저장)
+- **Runtime**: Python 3.13+
+- **Framework**: FastAPI + Uvicorn
+- **AI Services**: AWS Bedrock (Claude Sonnet 4.5)
+- **Architecture**: 헥사고날 (Ports & Adapters)
 
 ### Infrastructure
 
-- **Package Manager**: pnpm (workspace)
+- **Package Manager**: pnpm (workspace), uv (Python)
 - **CI/CD**: GitHub Actions
 
 ## Development Commands
@@ -81,9 +77,10 @@ pnpm --filter server dev
 
 ### Server Package
 
-- AWS Lambda handler patterns
-- Proper error handling and logging
-- Environment variables for configuration
+- 헥사고날 아키텍처 (Ports & Adapters)
+- DI Container 패턴
+- 클래스 기반 컨트롤러
+- 중앙 라우터 (adapters/primary/router.py)
 
 ## Agent-specific Instructions
 
@@ -98,7 +95,7 @@ pnpm --filter server dev
 
 - Authentication flows (Google OAuth)
 - AWS Bedrock API integration
-- Lambda function configurations
+- DI Container 설정
 - Environment variable references
 
 ### Key Patterns to Follow

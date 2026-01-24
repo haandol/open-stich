@@ -9,12 +9,21 @@ AWS Bedrock + Strands Agents 기반 UI 생성 서버 (헥사고날 아키텍처)
 ```
 src/
 ├── main.py                              # FastAPI 앱 진입점
+├── di/
+│   └── container.py                     # DI Container
 ├── ports/
+│   ├── dto/                             # Request/Response DTO
+│   │   ├── ping.py
+│   │   └── design_ui.py
 │   └── interfaces/
 │       └── ui_generator.py              # Port 인터페이스
 └── adapters/
     ├── primary/
-    │   └── design_ui_controller.py      # HTTP 컨트롤러
+    │   ├── router.py                    # 중앙 라우터
+    │   ├── ping/
+    │   │   └── ping_controller.py       # Health check
+    │   └── design_ui/
+    │       └── design_ui_controller.py  # UI 생성 컨트롤러
     └── secondary/
         └── bedrock_ui_generator.py      # Bedrock 구현체
 ```
@@ -29,8 +38,9 @@ src/
 ## Key Patterns
 
 - 헥사고날 아키텍처 (Ports & Adapters)
-- 의존성 주입 (main.py에서 조립)
-- 스트리밍 응답
+- DI Container (di/container.py)
+- 클래스 기반 컨트롤러
+- 중앙 라우터 (adapters/primary/router.py)
 
 ## Safe to Modify
 

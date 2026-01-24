@@ -2,7 +2,8 @@ import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from adapters import create_design_ui_router, BedrockUIGenerator
+from adapters.primary import create_api_router
+from di import DIContainer
 
 app = FastAPI()
 
@@ -13,9 +14,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# DI: Create adapter and wire to router
-ui_generator = BedrockUIGenerator()
-app.include_router(create_design_ui_router(ui_generator))
+container = DIContainer()
+app.include_router(create_api_router(container))
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8080)

@@ -13,6 +13,14 @@ uv run python src/main.py
 
 ## API
 
+### GET /ping
+
+Health check
+
+```json
+{ "status": "ok" }
+```
+
 ### POST /api/design-ui
 
 UI 코드 생성 (스트리밍)
